@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenFang Dashboard — Agent Control Center</title>
+  <meta name="description" content="OpenFang Agent Dashboard — Monitor and manage your autonomous AI agents in real-time." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- ========== SIDEBAR ========== -->
+  <aside class="sidebar">
+    <a href="index.html" class="sidebar-logo">
+      <div class="logo-icon">🤖</div>
+      <span class="logo-text">open<span>fang</span></span>
+    </a>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-nav-label">Main</div>
+      <a href="#" class="active" id="nav-agents">
+        <span class="nav-icon">🤖</span>
+        Agents
+        <span class="nav-badge" id="agent-count-badge">4</span>
+      </a>
+      <a href="#" id="nav-hands">
+        <span class="nav-icon">🤝</span>
+        Hands™
+        <span class="nav-badge">6</span>
+      </a>
+      <a href="#" id="nav-memory">
+        <span class="nav-icon">🧠</span>
+        Memory
+      </a>
+      <a href="#" id="nav-logs">
+        <span class="nav-icon">📋</span>
+        Logs
+      </a>
+
+      <div class="sidebar-nav-label">Integrations</div>
+      <a href="#" id="nav-channels">
+        <span class="nav-icon">💬</span>
+        Channels
+      </a>
+      <a href="#" id="nav-llm">
+        <span class="nav-icon">⚡</span>
+        LLM Providers
+      </a>
+      <a href="#" id="nav-tools">
+        <span class="nav-icon">🔧</span>
+        Tools
+      </a>
+
+      <div class="sidebar-nav-label">System</div>
+      <a href="#" id="nav-scheduler">
+        <span class="nav-icon">⏰</span>
+        Scheduler
+      </a>
+      <a href="#" id="nav-security">
+        <span class="nav-icon">🔒</span>
+        Security
+      </a>
+      <a href="#" id="nav-settings">
+        <span class="nav-icon">⚙️</span>
+        Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-row">
+        <div class="user-avatar">OP</div>
+        <div>
+          <div class="user-name">Operator</div>
+          <div class="user-plan">Pro Plan · v0.9.2</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========== MAIN ========== -->
+  <main class="dashboard-main">
+    <!-- Header -->
+    <div class="dashboard-header">
+      <div>
+        <div class="dashboard-title">Agent Control Center</div>
+        <div class="dashboard-subtitle">System operational · <span id="live-time"></span></div>
+      </div>
+      <div class="header-actions">
+        <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-secondary);">
+          <span class="status-dot active"></span>
+          All systems nominal
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="openModal()">
+          <span>➕</span> Deploy Hand™
+        </button>
+        <button class="btn btn-primary btn-sm">
+          <span>🔄</span> Sync
+        </button>
+      </div>
+    </div>
+
+    <div class="dashboard-content">
+
+      <!-- ---- Metrics ---- -->
+      <div class="metrics-grid">
+        <div class="card metric-card">
+          <div class="metric-label">Active Agents</div>
+          <div class="metric-value gradient-text" id="metric-agents">4</div>
+          <div class="metric-delta delta-up">↑ 2 deployed today</div>
+        </div>
+        <div class="card metric-card">
+          <div class="metric-label">Tasks Completed</div>
+          <div class="metric-value gradient-text" id="metric-tasks">1,247</div>
+          <div class="metric-delta delta-up">↑ 12.4% from yesterday</div>
+        </div>
+        <div class="card metric-card">
+          <div class="metric-label">Memory Vectors</div>
+          <div class="metric-value gradient-text" id="metric-memory">48.3K</div>
+          <div class="metric-delta delta-up">↑ 1,240 new today</div>
+        </div>
+        <div class="card metric-card">
+          <div class="metric-label">System Uptime</div>
+          <div class="metric-value gradient-text" id="metric-uptime">99.8%</div>
+          <div class="metric-delta" style="color:var(--text-muted);">Last 30 days</div>
+        </div>
+      </div>
+
+      <!-- ---- Hands Row ---- -->
+      <div class="hands-row" id="hands-row">
+        <div class="card hand-chip active" onclick="toggleHand(this)">
+          <div class="hand-chip-icon">🎬</div>
+          <div class="hand-chip-name">VideoHand™</div>
+        </div>
+        <div class="card hand-chip" onclick="toggleHand(this)">
+          <div class="hand-chip-icon">🎯</div>
+          <div class="hand-chip-name">LeadHand™</div>
+        </div>
+        <div class="card hand-chip active" onclick="toggleHand(this)">
+          <div class="hand-chip-icon">🔍</div>
+          <div class="hand-chip-name">ResearchHand™</div>
+        </div>
+        <div class="card hand-chip" onclick="toggleHand(this)">
+          <div class="hand-chip-icon">📊</div>
+          <div class="hand-chip-name">ForecastHand™</div>
+        </div>
+        <div class="card hand-chip active" onclick="toggleHand(this)">
+          <div class="hand-chip-icon">📢</div>
+          <div class="hand-chip-name">SocialHand™</div>
+        </div>
+        <div class="card hand-chip" onclick="toggleHand(this)">
+          <div class="hand-chip-icon">🌐</div>
+          <div class="hand-chip-name">WebHand™</div>
+        </div>
+      </div>
+
+      <!-- ---- Two Column ---- -->
+      <div class="dashboard-cols">
+        <!-- Left: Agent cards + Activity -->
+        <div>
+          <!-- Agent List -->
+          <div style="margin-bottom:20px;">
+            <div class="panel-header">
+              <span class="panel-title">🤖 Running Agents</span>
+              <span class="panel-action" onclick="openModal()">+ Deploy New</span>
+            </div>
+            <div class="agent-list" id="agent-list">
+              <!-- JS fills this -->
+            </div>
+          </div>
+
+          <!-- Activity Feed -->
+          <div class="card" style="padding:20px;">
+            <div class="panel-header">
+              <span class="panel-title">📋 Live Activity Feed</span>
+              <span class="panel-action" id="feed-pause" onclick="toggleFeed()">⏸ Pause</span>
+            </div>
+            <div class="activity-feed" id="activity-feed">
+              <!-- JS fills this -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Knowledge Graph + Progress -->
+        <div>
+          <!-- Knowledge Graph -->
+          <div class="card kg-panel" style="margin-bottom:20px;">
+            <div class="kg-header">
+              <span class="panel-title">🧠 Knowledge Graph</span>
+              <span class="badge badge-green">Live</span>
+            </div>
+            <canvas id="kg-canvas" class="kg-canvas"></canvas>
+            <div style="margin-top:12px;display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-secondary);">
+              <span id="node-count">0 nodes</span>
+              <span id="edge-count">0 edges</span>
+              <span style="color:var(--green);">Syncing…</span>
+            </div>
+          </div>
+
+          <!-- Resource Usage -->
+          <div class="card" style="padding:20px;margin-bottom:16px;">
+            <div class="panel-title" style="margin-bottom:16px;">⚡ Resource Usage</div>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-secondary);margin-bottom:6px;">
+                  <span>CPU</span><span id="cpu-val">23%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="cpu-bar" style="width:23%;background:linear-gradient(90deg,var(--violet),var(--cyan));"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-secondary);margin-bottom:6px;">
+                  <span>Memory</span><span id="mem-val">67%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="mem-bar" style="width:67%;background:linear-gradient(90deg,var(--cyan),var(--green));"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-secondary);margin-bottom:6px;">
+                  <span>Embeddings</span><span id="emb-val">48.3K / 100K</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="emb-bar" style="width:48%;background:linear-gradient(90deg,var(--violet),var(--violet-light));"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upcoming Schedules -->
+          <div class="card" style="padding:20px;">
+            <div class="panel-title" style="margin-bottom:14px;">⏰ Upcoming Tasks</div>
+            <div id="schedule-list" style="display:flex;flex-direction:column;gap:10px;">
+              <!-- JS fills -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /dashboard-content -->
+  </main>
+</div>
+
+<!-- ========== DEPLOY MODAL ========== -->
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-title">🤝 Deploy a Hand™</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:16px;">
+        Select a Hand™ to deploy as an autonomous agent:
+      </div>
+      <div class="hand-selector">
+        <div class="hand-option selected" onclick="selectHand(this,'VideoHand™','🎬')">
+          <div class="hand-option-icon">🎬</div>
+          <div class="hand-option-name">VideoHand™</div>
+        </div>
+        <div class="hand-option" onclick="selectHand(this,'LeadHand™','🎯')">
+          <div class="hand-option-icon">🎯</div>
+          <div class="hand-option-name">LeadHand™</div>
+        </div>
+        <div class="hand-option" onclick="selectHand(this,'ResearchHand™','🔍')">
+          <div class="hand-option-icon">🔍</div>
+          <div class="hand-option-name">ResearchHand™</div>
+        </div>
+        <div class="hand-option" onclick="selectHand(this,'ForecastHand™','📊')">
+          <div class="hand-option-icon">📊</div>
+          <div class="hand-option-name">ForecastHand™</div>
+        </div>
+        <div class="hand-option" onclick="selectHand(this,'SocialHand™','📢')">
+          <div class="hand-option-icon">📢</div>
+          <div class="hand-option-name">SocialHand™</div>
+        </div>
+        <div class="hand-option" onclick="selectHand(this,'WebHand™','🌐')">
+          <div class="hand-option-icon">🌐</div>
+          <div class="hand-option-name">WebHand™</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="agent-name-input">Agent Name</label>
+        <input type="text" class="form-input" id="agent-name-input" placeholder="e.g. my-research-agent" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="agent-schedule">Schedule (cron)</label>
+        <select class="form-select" id="agent-schedule">
+          <option value="0 * * * *">Every hour</option>
+          <option value="0 */6 * * *">Every 6 hours</option>
+          <option value="0 0 * * *">Daily at midnight</option>
+          <option value="0 9 * * 1-5">Weekdays at 9am</option>
+          <option value="*/15 * * * *">Every 15 minutes</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="agent-llm">LLM Provider</label>
+        <select class="form-select" id="agent-llm">
+          <option>GPT-4o (OpenAI)</option>
+          <option>Claude 3.5 Sonnet (Anthropic)</option>
+          <option>Gemini 2.0 Flash (Google)</option>
+          <option>Llama 3.1 70B (Groq)</option>
+          <option>Mistral Large (Mistral)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="agent-channel">Notify Channel</label>
+        <select class="form-select" id="agent-channel">
+          <option>Telegram</option>
+          <option>Discord</option>
+          <option>Slack</option>
+          <option>WhatsApp</option>
+          <option>Email</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal()">Cancel</button>
+      <button class="deploy-btn" onclick="deployHand()">
+        <span>🚀</span> Deploy Agent
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>
